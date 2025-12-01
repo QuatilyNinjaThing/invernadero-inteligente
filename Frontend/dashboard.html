@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Panel del Invernadero</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* Barra de usuario profesional */
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin-right: 0.6rem;
+    }
+
+    .user-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .user-email {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar-wrapper">
+    <nav class="navbar">
+
+      <!-- IZQUIERDA -->
+      <div class="navbar-left">
+        <div class="nav-logo">🌱</div>
+        <div>
+          <div class="nav-title">Invernadero Inteligente</div>
+          <div class="nav-tagline">Panel de control del usuario</div>
+        </div>
+      </div>
+
+      <!-- CENTRO -->
+      <div class="navbar-center">
+        <a class="nav-link active" href="dashboard.html">📊 Panel</a>
+        <a class="nav-link" href="perfil.html">👤 Perfil</a>
+        <a class="nav-link" href="config.html">⚙️ Configuración</a>
+      </div>
+
+      <!-- DERECHA (NUEVO Y PROFESIONAL) -->
+      <div class="navbar-right">
+        <div class="user-info">
+          <div class="user-name" id="navbar-name">Usuario</div>
+          <div class="user-email" id="navbar-email">correo@example.com</div>
+        </div>
+        <button class="btn-logout" onclick="logout()">⏏ Cerrar sesión</button>
+      </div>
+
+    </nav>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="page">
+    <div class="layout">
+
+      <!-- HEADER DEL PANEL -->
+      <header class="header">
+        <div class="title-box">
+          <div class="logo-large">🌿</div>
+          <div>
+            <h1 class="title">Panel del Invernadero</h1>
+            <p class="subtitle">Monitoreo en tiempo real del ambiente de tu cultivo doméstico.</p>
+          </div>
+        </div>
+
+        <!-- CAMBIADO: ya no dice "demo" -->
+        <span class="status-pill">Backend Node.js / Express · Conectado</span>
+      </header>
+
+      <!-- CONDICIONES + CONSEJOS -->
+      <section class="card">
+        <h2 class="card-title">Condiciones del invernadero</h2>
+
+        <div id="sensores"></div>
+
+        <div class="plant-tips">
+          <div class="plant-tips-title">Recomendaciones de cuidado</div>
+          <ul class="plant-tips-list">
+            <li>Mantén la temperatura entre <strong>20 °C y 26 °C</strong>.</li>
+            <li>Procura que las plantas reciban <strong>6–8 horas de luz</strong> al día.</li>
+            <li>Revisa la humedad del suelo antes de regar.</li>
+            <li>Ventila si notas <strong>condensación</strong>.</li>
+            <li>Adapta el riego según la especie.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ACTUADORES CON SWITCH -->
+      <section class="card actuadores-card">
+        <h2 class="card-title">Actuadores</h2>
+        <p class="sensor-label">Control manual del invernadero.</p>
+
+        <div class="actuadores-list">
+
+          <div class="actuador-row">
+            <span class="actuador-name">💧 Riego</span>
+            <div class="actuador-control">
+              <span class="estado-text" id="estado-riego">OFF</span>
+              <label class="switch">
+                <input type="checkbox" data-device="riego" id="toggle-riego" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="actuador-row">
+            <span class="actuador-name">🌬️ Ventilación</span>
+            <div class="actuador-control">
+              <span class="estado-text" id="estado-ventilacion">OFF</span>
+              <label class="switch">
+                <input type="checkbox" data-device="ventilacion" id="toggle-ventilacion" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="actuador-row">
+            <span class="actuador-name">💡 Luz</span>
+            <div class="actuador-control">
+              <span class="estado-text" id="estado-luz">OFF</span>
+              <label class="switch">
+                <input type="checkbox" data-device="luz" id="toggle-luz" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- DETALLE TECNICO -->
+      <section class="card">
+        <h2 class="card-title">Detalle técnico</h2>
+        <p>Este panel consume un servicio REST expuesto por el backend en <strong>Node.js + Express</strong>.</p>
+        <p>La arquitectura permite integrar un <strong>ESP32</strong> y una base de datos real en una etapa posterior.</p>
+
+        <div style="margin-top:0.6rem;">
+          <span class="tag">Frontend: HTML + JS</span>
+          <span class="tag">Backend: API REST</span>
+          <span class="tag">Arquitectura: Cliente–Servidor</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="dashboard.js"></script>
+
+  <script>
+    // 🟩 Cargar datos de usuario en navbar
+    document.addEventListener("DOMContentLoaded", () => {
+      const email = localStorage.getItem("userEmail") || "usuario@example.com";
+      const name  = localStorage.getItem("userName")  || "Usuario";
+
+      document.getElementById("navbar-email").textContent = email;
+      document.getElementById("navbar-name").textContent  = name;
+    });
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>
